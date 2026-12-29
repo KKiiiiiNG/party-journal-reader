@@ -31,3 +31,6 @@ __pycache__/
 venv/
 .env
 .pytest_cache/
+
+# Local web runtime
+/server.json

@@ -1,3 +1,31 @@
+# party-journal-reader
+
+多刊目录 MVP，基于 ZenXialai 的 [qiushi-book](https://github.com/ZenXialai/qiushi-book)。保留上游 MIT 和第三方声明。旧版《求是》Web、PDF 和打包说明见下方，徽章和发行包均指向上游。初始环境记录见 [BASELINE.md](BASELINE.md)。
+
+## 运行单期目录
+
+在项目根目录使用 Python 3.12。新环境执行前三行，已有环境直接激活。目录功能无需 Typst 或字体。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-cloud.txt
+python -m unittest discover -s tests -v
+python -m journals qiushi tests/fixture/issue.json
+python -m journals qunzh https://www.qunzh.com/qzxlk/qz/2026/202623/
+python -m journals qunzh https://www.qunzh.com/qzxlk/jczx/2026/202624/
+```
+
+《求是》读取本地 extract.py 格式 JSON，仅投影目录字段。群众网请从[首页](https://www.qunzh.com/)复制单期目录完整地址，保留末尾斜杠。配置参数 `--timeout 10` 设置连接和读取超时秒数（1–60），或追加 `--file /tmp/catalog.html` 离线解析本地 UTF-8 目录，仍需原网址以校验版本、期号和补全链接。一次仅请求一页，不跟随重定向、不重试、不请求正文。若目录模板变化或访问受限，停止并核验来源。
+
+输出为 UTF-8 JSON，使用 journal.key、year、number 区分期次。serial 为可选总期号，toc_url 为来源。articles 按目录顺序包含 position、title、url、column、author，缺失作者留空。结果仅用于目录，不能直接传入原版 build.py。请将本地输入与导出保存在仓库外。
+
+## 扩展计划
+
+在 journals 下按 Adapter.parse 接入新来源，并用虚构样本覆盖跨年、历史模板和缺失字段。下一步将目录接入 Web 阅读列表。BodyProvider.blocks 目前仅有测试实现，正文使用条件确认后再接入授权内容。随后验证 PDF、EPUB、Markdown、Obsidian 与主动更新。
+
+---
+
 # 《求是》精排版 PDF 生成器
 
 [![CI](https://github.com/ZenXialai/qiushi-book/actions/workflows/ci.yml/badge.svg)](https://github.com/ZenXialai/qiushi-book/actions/workflows/ci.yml)

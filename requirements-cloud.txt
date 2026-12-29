@@ -1,0 +1,12 @@
+beautifulsoup4==4.15.0
+brotli==1.2.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+fonttools==4.69.1
+idna==3.22
+lxml==6.2.1
+pillow==13.0.0
+requests==2.34.2
+soupsieve==4.1.6
+typing_extensions==4.16.0
+urllib3==2.8.1
